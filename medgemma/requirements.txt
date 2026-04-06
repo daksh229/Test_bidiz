@@ -1,0 +1,14 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# requirements.txt — compatible with Python 3.13 + Windows
+# Install: pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────────────────────
+ 
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+transformers>=4.44.0
+torch>=2.3.0
+accelerate>=0.30.0
+huggingface_hub>=0.23.0
+pydantic>=2.9.0
+sentencepiece
+protobuf
