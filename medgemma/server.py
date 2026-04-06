@@ -118,8 +118,12 @@ def _run_inference(messages: List[Message], max_new_tokens: int, temperature: fl
             return_tensors="pt",
             add_generation_prompt=True,
         )
-        input_ids      = encoded
-        attention_mask = torch.ones_like(input_ids)
+        if isinstance(encoded, torch.Tensor):
+            input_ids = encoded
+            attention_mask = torch.ones_like(input_ids)
+        else:
+            input_ids = encoded["input_ids"]
+            attention_mask = encoded.get("attention_mask", torch.ones_like(input_ids))
     else:
         prompt   = "\n".join(f"{m['role']}: {m['content']}" for m in msg_dicts)
         encoded  = tokenizer(prompt, return_tensors="pt")
