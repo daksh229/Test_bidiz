@@ -1,0 +1,5 @@
+streamlit>=1.30.0
+transformers>=4.38.0
+huggingface-hub>=0.20.0
+llama-cpp-python>=0.2.50
+google-genai>=0.2.0
